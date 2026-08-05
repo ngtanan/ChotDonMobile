@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { useCancelItem, useStopItem } from '@/features/board/api';
 import { confirmDestructive } from '@/features/board/components/confirm-destructive';
+import { translate } from '@/lib/i18n';
 
 type Props = {
   code: string;
@@ -18,18 +19,18 @@ export function OwnerControls({ code, itemId, deviceKey, onDone }: Props) {
       <Pressable
         className="flex-1 items-center rounded-xl border border-chotdon-border py-3"
         onPress={() =>
-          confirmDestructive('Chốt phiên ngay?', () =>
+          confirmDestructive(translate('board.confirm_stop'), () =>
             stopItem.mutate({ code, itemId, ownerToken: deviceKey }, { onSuccess: onDone }))}
       >
-        <Text className="font-bold text-chotdon-muted">⏹ Chốt ngay</Text>
+        <Text className="font-bold text-chotdon-muted">{translate('board.stop')}</Text>
       </Pressable>
       <Pressable
         className="flex-1 items-center rounded-xl border border-chotdon-border py-3"
         onPress={() =>
-          confirmDestructive('Huỷ phiên này?', () =>
+          confirmDestructive(translate('board.confirm_cancel'), () =>
             cancelItem.mutate({ code, itemId, ownerToken: deviceKey }, { onSuccess: onDone }))}
       >
-        <Text className="font-bold text-chotdon-danger">✖ Huỷ</Text>
+        <Text className="font-bold text-chotdon-danger">{translate('board.cancel')}</Text>
       </Pressable>
     </View>
   );

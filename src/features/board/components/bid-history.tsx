@@ -1,14 +1,19 @@
 import type { Bid } from '@/lib/api/types';
 import { Text, View } from 'react-native';
 import { fmtDong } from '@/lib/format';
+import { translate } from '@/lib/i18n';
 
 export function BidHistory({ bids }: { bids: Bid[] }) {
   return (
     <>
-      <Text className="mt-6 text-base font-extrabold text-chotdon-text">🔥 Lịch sử trả giá</Text>
+      <Text className="mt-6 text-base font-extrabold text-chotdon-text">
+        {translate('board.bid_history')}
+      </Text>
       {bids.length === 0
         ? (
-            <Text className="mt-2 text-sm text-chotdon-faint">Chưa có ai trả giá</Text>
+            <Text className="mt-2 text-sm text-chotdon-faint">
+              {translate('board.no_bids')}
+            </Text>
           )
         : (
             bids.map(bid => (

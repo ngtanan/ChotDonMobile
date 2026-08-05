@@ -2,6 +2,7 @@ import type { ItemStatus } from '@/lib/api/types';
 import { useEffect, useState } from 'react';
 import { Text } from 'react-native';
 import { fmtCountdown } from '@/lib/format';
+import { translate } from '@/lib/i18n';
 
 type Props = {
   endsAt: number | null;
@@ -35,7 +36,7 @@ export function Countdown({ endsAt, status, className }: Props) {
   // clock hitting zero and the next poll returning, the item is still "active"
   // — so say it is resolving rather than guessing sold or canceled.
   if (left <= 0) {
-    return <Text className={className}>đang chốt…</Text>;
+    return <Text className={className}>{translate('board.resolving')}</Text>;
   }
 
   return <Text className={className}>{fmtCountdown(left)}</Text>;

@@ -2,6 +2,7 @@ import type { Item } from '@/lib/api/types';
 import { Image, Text, View } from 'react-native';
 import { Countdown } from '@/features/board/components/countdown';
 import { fmtDong } from '@/lib/format';
+import { translate } from '@/lib/i18n';
 
 type Props = {
   item: Item;
@@ -30,7 +31,7 @@ export function ItemCard({ item, compact = false }: Props) {
           <View className="flex-1 pr-3">
             <Text className="text-base font-extrabold text-chotdon-text">{item.name}</Text>
             <Text className="mt-1 text-xs text-chotdon-muted">
-              Người bán:
+              {translate('board.seller_prefix')}
               {' '}
               {item.seller}
             </Text>
@@ -43,18 +44,20 @@ export function ItemCard({ item, compact = false }: Props) {
         </View>
 
         <View className="mt-3 rounded-xl bg-chotdon-sunken p-3">
-          <Text className="text-xs text-chotdon-muted">Giá hiện tại</Text>
+          <Text className="text-xs text-chotdon-muted">{translate('board.current_price')}</Text>
           <Text className="text-xl font-black text-chotdon-accent">{fmtDong(item.currentPrice)}</Text>
           {item.topBidder
             ? (
                 <Text className="mt-1 text-xs text-chotdon-success">
-                  Giữ giá:
+                  {translate('board.top_bidder_label')}
                   {' '}
                   {item.topBidder}
                 </Text>
               )
             : (
-                <Text className="mt-1 text-xs text-chotdon-faint">Chưa có ai trả giá</Text>
+                <Text className="mt-1 text-xs text-chotdon-faint">
+                  {translate('board.no_bids')}
+                </Text>
               )}
         </View>
       </View>

@@ -11,6 +11,7 @@ import { ItemCard } from '@/features/board/components/item-card';
 import { OwnerControls } from '@/features/board/components/owner-controls';
 import { QueueList } from '@/features/board/components/queue-list';
 import { detectEvents } from '@/features/board/detect-events';
+import { translate } from '@/lib/i18n';
 import { getDeviceKey, getDisplayName } from '@/lib/identity';
 
 type Props = {
@@ -64,9 +65,11 @@ export function SequentialBoard({ state, code }: Props) {
     return (
       <View className="flex-1 items-center justify-center bg-chotdon-bg px-8">
         <Text className="text-5xl">🛋️</Text>
-        <Text className="mt-3 text-lg font-extrabold text-chotdon-text">Chưa có phiên đấu giá nào</Text>
+        <Text className="mt-3 text-lg font-extrabold text-chotdon-text">
+          {translate('board.no_session_title')}
+        </Text>
         <Text className="mt-1 text-center text-sm text-chotdon-muted">
-          Đăng sản phẩm để bắt đầu phiên đầu tiên.
+          {translate('board.no_session_hint')}
         </Text>
       </View>
     );

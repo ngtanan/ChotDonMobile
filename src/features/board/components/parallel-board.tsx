@@ -8,6 +8,7 @@ import { groupStateKey, usePlaceBid } from '@/features/board/api';
 import { BidBar } from '@/features/board/components/bid-bar';
 import { ItemCard } from '@/features/board/components/item-card';
 import { detectEvents } from '@/features/board/detect-events';
+import { translate } from '@/lib/i18n';
 import { getDisplayName } from '@/lib/identity';
 
 type Props = {
@@ -56,7 +57,9 @@ export function ParallelBoard({ state, code }: Props) {
       ListEmptyComponent={(
         <View className="items-center pt-20">
           <Text className="text-5xl">🛋️</Text>
-          <Text className="mt-3 text-lg font-extrabold text-chotdon-text">Chưa có sản phẩm nào</Text>
+          <Text className="mt-3 text-lg font-extrabold text-chotdon-text">
+            {translate('board.no_items')}
+          </Text>
         </View>
       )}
       renderItem={({ item }) => (

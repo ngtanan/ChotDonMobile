@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 import { fmtDong } from '@/lib/format';
+import { translate } from '@/lib/i18n';
 
 const QUICK_INCREMENTS = [10000, 50000, 100000];
 
@@ -49,7 +50,7 @@ export function BidBar({ item, onBid, error, busy = false }: Props) {
       <View className="mt-2 flex-row gap-2">
         <TextInput
           className="flex-1 rounded-xl border border-chotdon-border bg-chotdon-sunken px-4 py-3 text-chotdon-text"
-          placeholder="Nhập giá của bạn"
+          placeholder={translate('board.bid_placeholder')}
           placeholderTextColor={faint}
           keyboardType="number-pad"
           value={custom}
@@ -61,7 +62,9 @@ export function BidBar({ item, onBid, error, busy = false }: Props) {
           disabled={busy}
           onPress={submitCustom}
         >
-          <Text className="font-extrabold text-chotdon-accent-ink">Trả giá</Text>
+          <Text className="font-extrabold text-chotdon-accent-ink">
+            {translate('board.bid_submit')}
+          </Text>
         </Pressable>
       </View>
 

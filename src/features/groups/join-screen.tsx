@@ -6,6 +6,7 @@ import { Screen } from '@/components/ui/screen';
 import { fetchGroup } from '@/features/groups/api';
 import { JoinCodeForm } from '@/features/groups/components/join-code-form';
 import { addGroup } from '@/features/groups/store';
+import { translate } from '@/lib/i18n';
 
 // A scanned QR is a full URL like https://…/turso/sequential/K3F9QX, so the
 // last path segment is the code.
@@ -23,7 +24,7 @@ export function JoinScreen() {
   const join = async (raw: string) => {
     const candidate = raw.trim().toUpperCase();
     if (!candidate) {
-      setError('Nhập mã nhóm');
+      setError(translate('groups.code_required'));
       return;
     }
     setBusy(true);
@@ -58,7 +59,7 @@ export function JoinScreen() {
           className="absolute bottom-12 self-center rounded-xl bg-chotdon-surface px-6 py-3"
           onPress={() => setScanning(false)}
         >
-          <Text className="font-bold text-chotdon-text">Nhập mã thủ công</Text>
+          <Text className="font-bold text-chotdon-text">{translate('groups.manual_entry')}</Text>
         </Pressable>
       </View>
     );
@@ -66,8 +67,8 @@ export function JoinScreen() {
 
   return (
     <Screen className="px-7 pt-10">
-      <Text className="text-xl font-extrabold text-chotdon-text">Tham gia nhóm</Text>
-      <Text className="mt-1 text-sm text-chotdon-muted">Nhập mã 6 ký tự hoặc quét QR từ admin</Text>
+      <Text className="text-xl font-extrabold text-chotdon-text">{translate('groups.join_title')}</Text>
+      <Text className="mt-1 text-sm text-chotdon-muted">{translate('groups.join_subtitle')}</Text>
 
       <JoinCodeForm onSubmit={({ code }) => join(code)} error={error} busy={busy} />
 
@@ -77,14 +78,14 @@ export function JoinScreen() {
           if (!permission?.granted) {
             const result = await requestPermission();
             if (!result.granted) {
-              setError('Cần quyền camera để quét mã');
+              setError(translate('groups.camera_denied'));
               return;
             }
           }
           setScanning(true);
         }}
       >
-        <Text className="text-base font-bold text-chotdon-muted">📷 Quét mã QR</Text>
+        <Text className="text-base font-bold text-chotdon-muted">{translate('groups.scan_qr')}</Text>
       </Pressable>
     </Screen>
   );

@@ -6,6 +6,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { Screen } from '@/components/ui/screen';
 import { groupStateKey, useAddItem } from '@/features/board/api';
 import { PostItemForm } from '@/features/board/components/post-item-form';
+import { translate } from '@/lib/i18n';
 import { getDeviceKey, getDisplayName } from '@/lib/identity';
 
 export function PostItemScreen() {
@@ -39,7 +40,7 @@ export function PostItemScreen() {
   return (
     <Screen>
       <ScrollView className="flex-1" contentContainerClassName="p-6 pb-8">
-        <Text className="text-xl font-extrabold text-chotdon-text">Đăng sản phẩm đấu giá</Text>
+        <Text className="text-xl font-extrabold text-chotdon-text">{translate('board.post_title')}</Text>
 
         <PostItemForm
           defaultSeller={getDisplayName()}
@@ -50,7 +51,7 @@ export function PostItemScreen() {
 
         <View className="mt-4">
           <Text className="text-xs text-chotdon-faint">
-            Sản phẩm bạn đăng từ điện thoại chỉ có thể chốt hoặc huỷ từ chính điện thoại này.
+            {translate('board.ownership_note')}
           </Text>
         </View>
       </ScrollView>

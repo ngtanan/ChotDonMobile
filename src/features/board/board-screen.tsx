@@ -6,6 +6,7 @@ import { useGroupState } from '@/features/board/api';
 import { ParallelBoard } from '@/features/board/components/parallel-board';
 import { SequentialBoard } from '@/features/board/components/sequential-board';
 import { removeGroup } from '@/features/groups/store';
+import { translate } from '@/lib/i18n';
 
 export function BoardScreen() {
   const { code } = useLocalSearchParams<{ code: string }>();
@@ -34,7 +35,9 @@ export function BoardScreen() {
             router.replace('/');
           }}
         >
-          <Text className="font-extrabold text-chotdon-accent-ink">Xoá nhóm này</Text>
+          <Text className="font-extrabold text-chotdon-accent-ink">
+            {translate('board.remove_group')}
+          </Text>
         </Pressable>
       </Screen>
     );
@@ -46,7 +49,7 @@ export function BoardScreen() {
         ? (
             <View className="bg-chotdon-offline py-2">
               <Text className="text-center text-xs text-chotdon-offline-ink">
-                Mất kết nối — đang hiển thị dữ liệu cũ
+                {translate('board.offline_banner')}
               </Text>
             </View>
           )
@@ -56,7 +59,9 @@ export function BoardScreen() {
         <Text className="text-lg font-extrabold text-chotdon-text">{data.groupName}</Text>
         <Link href={`/group/${code}/post`} asChild>
           <Pressable className="rounded-xl bg-chotdon-accent px-4 py-2">
-            <Text className="text-sm font-extrabold text-chotdon-accent-ink">+ Đăng</Text>
+            <Text className="text-sm font-extrabold text-chotdon-accent-ink">
+              {translate('board.post_cta')}
+            </Text>
           </Pressable>
         </Link>
       </View>

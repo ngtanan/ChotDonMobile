@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 import { Screen } from '@/components/ui/screen';
+import { translate } from '@/lib/i18n';
 import { setDisplayName } from '@/lib/identity';
 
 export function OnboardingScreen() {
@@ -20,14 +21,16 @@ export function OnboardingScreen() {
   return (
     <Screen className="justify-center px-7">
       <Text className="text-5xl">🔨</Text>
-      <Text className="mt-4 text-2xl font-extrabold text-chotdon-text">Đấu Giá Sản Phẩm Cũ</Text>
+      <Text className="mt-4 text-2xl font-extrabold text-chotdon-text">
+        {translate('onboarding.title')}
+      </Text>
       <Text className="mt-2 text-sm text-chotdon-muted">
-        Nhập tên của bạn để mọi người biết ai đang trả giá.
+        {translate('onboarding.subtitle')}
       </Text>
 
       <TextInput
         className="mt-6 rounded-xl border border-chotdon-border bg-chotdon-sunken px-4 py-3 text-chotdon-text"
-        placeholder="Tên của bạn"
+        placeholder={translate('onboarding.name_placeholder')}
         placeholderTextColor={faint}
         value={name}
         onChangeText={setName}
@@ -41,7 +44,9 @@ export function OnboardingScreen() {
         onPress={submit}
         disabled={!trimmed}
       >
-        <Text className="text-base font-extrabold text-chotdon-accent-ink">Bắt đầu 🎉</Text>
+        <Text className="text-base font-extrabold text-chotdon-accent-ink">
+          {translate('onboarding.start')}
+        </Text>
       </Pressable>
     </Screen>
   );
