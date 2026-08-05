@@ -11,6 +11,7 @@ module.exports = function (api) {
           root: ['./'],
           alias: {
             '@': './src',
+            '@assets': './assets',
             '@env': './src/lib/env.js',
           },
           extensions: [
@@ -23,6 +24,12 @@ module.exports = function (api) {
             '.jsx',
             '.js',
             '.json',
+            '.png',
+            '.jpg',
+            '.jpeg',
+            '.gif',
+            '.webp',
+            '.svg',
           ],
         },
       ],
