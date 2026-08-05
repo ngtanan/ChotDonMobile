@@ -1,1 +1,1 @@
-export { FeedScreen as default } from '@/features/feed/feed-screen';
+export { GroupsListScreen as default } from '@/features/groups/groups-list-screen';
