@@ -12,6 +12,7 @@ import { useThemeConfig } from '@/components/ui/use-theme-config';
 import { hydrateAuth } from '@/features/auth/use-auth-store';
 
 import { APIProvider } from '@/lib/api';
+import { setupAppStateFocus } from '@/lib/app-state-focus';
 import { loadSelectedTheme } from '@/lib/hooks/use-selected-theme';
 // Import  global CSS file
 import '../global.css';
@@ -34,6 +35,10 @@ SplashScreen.setOptions({
 });
 
 export default function RootLayout() {
+  // Binds React Query's focusManager to AppState so the board's 1.5s poll
+  // stops while the app is backgrounded.
+  React.useEffect(() => setupAppStateFocus(), []);
+
   return (
     <Providers>
       <Stack>
