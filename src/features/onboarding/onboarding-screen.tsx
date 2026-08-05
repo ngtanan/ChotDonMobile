@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput } from 'react-native';
+import { Screen } from '@/components/screen';
 import { setDisplayName } from '@/lib/identity';
 
 export function OnboardingScreen() {
@@ -15,7 +16,7 @@ export function OnboardingScreen() {
   };
 
   return (
-    <View className="flex-1 justify-center bg-[#101418] px-7">
+    <Screen className="justify-center px-7">
       <Text className="text-5xl">🔨</Text>
       <Text className="mt-4 text-2xl font-extrabold text-[#f2f4f6]">Đấu Giá Sản Phẩm Cũ</Text>
       <Text className="mt-2 text-sm text-[#9aa7b4]">
@@ -40,6 +41,6 @@ export function OnboardingScreen() {
       >
         <Text className="text-base font-extrabold text-[#1a1408]">Bắt đầu 🎉</Text>
       </Pressable>
-    </View>
+    </Screen>
   );
 }

@@ -1,6 +1,7 @@
 import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
+import { Screen } from '@/components/screen';
 import { useJoinedGroups } from '@/features/groups/store';
 
 export function GroupsListScreen() {
@@ -10,7 +11,7 @@ export function GroupsListScreen() {
   useFocusEffect(useCallback(() => refresh(), [refresh]));
 
   return (
-    <View className="flex-1 bg-[#101418] px-5 pt-6">
+    <Screen className="px-5 pt-6">
       <Text className="text-2xl font-extrabold text-[#f2f4f6]">Nhóm của bạn</Text>
 
       <FlatList
@@ -41,10 +42,10 @@ export function GroupsListScreen() {
       />
 
       <Link href="/join" asChild>
-        <Pressable className="mb-8 items-center rounded-xl bg-[#f4b23e] py-4">
+        <Pressable className="mb-2 items-center rounded-xl bg-[#f4b23e] py-4">
           <Text className="text-base font-extrabold text-[#1a1408]">+ Tham gia nhóm</Text>
         </Pressable>
       </Link>
-    </View>
+    </Screen>
   );
 }

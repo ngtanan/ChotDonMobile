@@ -2,6 +2,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Screen } from '@/components/screen';
 import { fetchGroup } from '@/features/groups/api';
 import { addGroup } from '@/features/groups/store';
 
@@ -64,7 +65,7 @@ export function JoinScreen() {
   }
 
   return (
-    <View className="flex-1 bg-[#101418] px-7 pt-10">
+    <Screen className="px-7 pt-10">
       <Text className="text-xl font-extrabold text-[#f2f4f6]">Tham gia nhóm</Text>
       <Text className="mt-1 text-sm text-[#9aa7b4]">Nhập mã 6 ký tự hoặc quét QR từ admin</Text>
 
@@ -107,7 +108,7 @@ export function JoinScreen() {
       >
         <Text className="text-base font-bold text-[#9aa7b4]">📷 Quét mã QR</Text>
       </Pressable>
-    </View>
+    </Screen>
   );
 }
 

@@ -1,5 +1,6 @@
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { Screen } from '@/components/screen';
 import { useGroupState } from '@/features/board/api';
 import { ParallelBoard } from '@/features/board/components/parallel-board';
 import { SequentialBoard } from '@/features/board/components/sequential-board';
@@ -11,15 +12,15 @@ export function BoardScreen() {
 
   if (isPending) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#101418]">
+      <Screen className="items-center justify-center">
         <ActivityIndicator color="#f4b23e" />
-      </View>
+      </Screen>
     );
   }
 
   if (isError && !data) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#101418] px-8">
+      <Screen className="items-center justify-center px-8">
         <Text className="text-5xl">🔍</Text>
         <Text className="mt-3 text-center text-lg font-extrabold text-[#f2f4f6]">
           {(error as Error).message}
@@ -33,12 +34,12 @@ export function BoardScreen() {
         >
           <Text className="font-extrabold text-[#1a1408]">Xoá nhóm này</Text>
         </Pressable>
-      </View>
+      </Screen>
     );
   }
 
   return (
-    <View className="flex-1 bg-[#101418]">
+    <Screen>
       {isPaused || isError
         ? (
             <View className="bg-[#3a1f1c] py-2">
@@ -61,6 +62,6 @@ export function BoardScreen() {
       {data.mode === 'parallel'
         ? <ParallelBoard state={data} code={code} />
         : <SequentialBoard state={data} code={code} />}
-    </View>
+    </Screen>
   );
 }
