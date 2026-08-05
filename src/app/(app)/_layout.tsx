@@ -1,6 +1,5 @@
-import { Redirect, SplashScreen, Stack } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
 import * as React from 'react';
-import { useCallback, useEffect } from 'react';
 
 import { useDisplayName } from '@/lib/hooks/use-display-name';
 
@@ -8,13 +7,12 @@ export default function AppLayout() {
   // ChotDon has no accounts — a stored display name is the only thing standing
   // between a fresh install and the boards, so it replaces the starter's
   // isFirstTime + auth-status gate.
+  //
+  // Deliberately no splash handling here: this layout returns <Redirect> on a
+  // nameless cold start and unmounts immediately, so a splash-hide placed here
+  // can be dropped and leave the native splash on screen forever. It lives in
+  // the root layout instead.
   const displayName = useDisplayName();
-  const hideSplash = useCallback(async () => {
-    await SplashScreen.hideAsync();
-  }, []);
-  useEffect(() => {
-    hideSplash();
-  }, [hideSplash]);
 
   if (!displayName) {
     return <Redirect href="/onboarding" />;

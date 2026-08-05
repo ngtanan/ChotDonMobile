@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, TextInput } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { Screen } from '@/components/screen';
+import { Screen } from '@/components/ui/screen';
 import { setDisplayName } from '@/lib/identity';
 
 export function OnboardingScreen() {

@@ -1,7 +1,7 @@
 import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
-import { Screen } from '@/components/screen';
+import { Screen } from '@/components/ui/screen';
 import { useJoinedGroups } from '@/features/groups/store';
 
 export function GroupsListScreen() {

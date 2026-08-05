@@ -38,6 +38,13 @@ export default function RootLayout() {
   // stops while the app is backgrounded.
   React.useEffect(() => setupAppStateFocus(), []);
 
+  // Hide the native splash from the ROOT layout, never from (app)/_layout: that
+  // one returns <Redirect> on a nameless cold start and unmounts straight away,
+  // which can strand the native splash on screen permanently.
+  React.useEffect(() => {
+    SplashScreen.hideAsync();
+  }, []);
+
   return (
     <Providers>
       <Stack>

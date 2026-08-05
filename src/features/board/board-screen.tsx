@@ -1,7 +1,7 @@
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { Screen } from '@/components/screen';
+import { Screen } from '@/components/ui/screen';
 import { useGroupState } from '@/features/board/api';
 import { ParallelBoard } from '@/features/board/components/parallel-board';
 import { SequentialBoard } from '@/features/board/components/sequential-board';

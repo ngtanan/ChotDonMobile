@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { Screen } from '@/components/screen';
+import { Screen } from '@/components/ui/screen';
 import { groupStateKey, useAddItem } from '@/features/board/api';
 import { getDeviceKey, getDisplayName } from '@/lib/identity';
 

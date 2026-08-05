@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { Screen } from '@/components/screen';
+import { Screen } from '@/components/ui/screen';
 import { fetchGroup } from '@/features/groups/api';
 import { addGroup } from '@/features/groups/store';
 
