@@ -1,56 +1,45 @@
-import { useRouter } from 'expo-router';
-import * as React from 'react';
-
-import {
-  Button,
-  FocusAwareStatusBar,
-  SafeAreaView,
-  Text,
-  View,
-} from '@/components/ui';
-import { useIsFirstTime } from '@/lib/hooks';
-import { Cover } from './components/cover';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { setDisplayName } from '@/lib/identity';
 
 export function OnboardingScreen() {
-  const [_, setIsFirstTime] = useIsFirstTime();
-  const router = useRouter();
-  return (
-    <View className="flex h-full items-center justify-center">
-      <FocusAwareStatusBar />
-      <View className="w-full flex-1">
-        <Cover />
-      </View>
-      <View className="justify-end">
-        <Text className="my-3 text-center text-5xl font-bold">
-          Obytes Starter
-        </Text>
-        <Text className="mb-2 text-center text-lg text-gray-600">
-          The right way to build your mobile app
-        </Text>
+  const [name, setName] = useState('');
+  const trimmed = name.trim();
 
-        <Text className="my-1 pt-6 text-left text-lg">
-          🚀 Production-ready
-          {' '}
-        </Text>
-        <Text className="my-1 text-left text-lg">
-          🥷 Developer experience + Productivity
-        </Text>
-        <Text className="my-1 text-left text-lg">
-          🧩 Minimal code and dependencies
-        </Text>
-        <Text className="my-1 text-left text-lg">
-          💪 well maintained third-party libraries
-        </Text>
-      </View>
-      <SafeAreaView className="mt-6">
-        <Button
-          label="Let's Get Started "
-          onPress={() => {
-            setIsFirstTime(false);
-            router.replace('/login');
-          }}
-        />
-      </SafeAreaView>
+  const submit = () => {
+    if (!trimmed)
+      return;
+    setDisplayName(trimmed);
+    router.replace('/');
+  };
+
+  return (
+    <View className="flex-1 justify-center bg-[#101418] px-7">
+      <Text className="text-5xl">🔨</Text>
+      <Text className="mt-4 text-2xl font-extrabold text-[#f2f4f6]">Đấu Giá Sản Phẩm Cũ</Text>
+      <Text className="mt-2 text-sm text-[#9aa7b4]">
+        Nhập tên của bạn để mọi người biết ai đang trả giá.
+      </Text>
+
+      <TextInput
+        className="mt-6 rounded-xl border border-[#2c3a48] bg-[#0c1116] px-4 py-3 text-[#f2f4f6]"
+        placeholder="Tên của bạn"
+        placeholderTextColor="#5b6b7b"
+        value={name}
+        onChangeText={setName}
+        onSubmitEditing={submit}
+        returnKeyType="done"
+        autoFocus
+      />
+
+      <Pressable
+        className={`mt-4 items-center rounded-xl py-4 ${trimmed ? 'bg-[#f4b23e]' : 'bg-[#2c3a48]'}`}
+        onPress={submit}
+        disabled={!trimmed}
+      >
+        <Text className="text-base font-extrabold text-[#1a1408]">Bắt đầu 🎉</Text>
+      </Pressable>
     </View>
   );
 }
