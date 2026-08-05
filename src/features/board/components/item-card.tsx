@@ -10,7 +10,7 @@ type Props = {
 
 export function ItemCard({ item, compact = false }: Props) {
   return (
-    <View className="overflow-hidden rounded-2xl border border-[#2c3a48] bg-[#182029]">
+    <View className="overflow-hidden rounded-2xl border border-chotdon-border bg-chotdon-surface">
       {item.image
         ? (
             <Image
@@ -20,7 +20,7 @@ export function ItemCard({ item, compact = false }: Props) {
             />
           )
         : (
-            <View className={`${compact ? 'h-32' : 'h-56'} items-center justify-center bg-[#0c1116]`}>
+            <View className={`${compact ? 'h-32' : 'h-56'} items-center justify-center bg-chotdon-sunken`}>
               <Text className="text-4xl">📦</Text>
             </View>
           )}
@@ -28,8 +28,8 @@ export function ItemCard({ item, compact = false }: Props) {
       <View className="p-4">
         <View className="flex-row items-start justify-between">
           <View className="flex-1 pr-3">
-            <Text className="text-base font-extrabold text-[#f2f4f6]">{item.name}</Text>
-            <Text className="mt-1 text-xs text-[#9aa7b4]">
+            <Text className="text-base font-extrabold text-chotdon-text">{item.name}</Text>
+            <Text className="mt-1 text-xs text-chotdon-muted">
               Người bán:
               {' '}
               {item.seller}
@@ -38,23 +38,23 @@ export function ItemCard({ item, compact = false }: Props) {
           <Countdown
             endsAt={item.endsAt}
             status={item.status}
-            className="text-xl font-black text-[#f4b23e]"
+            className="text-xl font-black text-chotdon-accent"
           />
         </View>
 
-        <View className="mt-3 rounded-xl bg-[#0c1116] p-3">
-          <Text className="text-xs text-[#9aa7b4]">Giá hiện tại</Text>
-          <Text className="text-xl font-black text-[#f4b23e]">{fmtDong(item.currentPrice)}</Text>
+        <View className="mt-3 rounded-xl bg-chotdon-sunken p-3">
+          <Text className="text-xs text-chotdon-muted">Giá hiện tại</Text>
+          <Text className="text-xl font-black text-chotdon-accent">{fmtDong(item.currentPrice)}</Text>
           {item.topBidder
             ? (
-                <Text className="mt-1 text-xs text-[#6fd08c]">
+                <Text className="mt-1 text-xs text-chotdon-success">
                   Giữ giá:
                   {' '}
                   {item.topBidder}
                 </Text>
               )
             : (
-                <Text className="mt-1 text-xs text-[#5b6b7b]">Chưa có ai trả giá</Text>
+                <Text className="mt-1 text-xs text-chotdon-faint">Chưa có ai trả giá</Text>
               )}
         </View>
       </View>

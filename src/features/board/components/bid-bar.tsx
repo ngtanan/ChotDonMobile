@@ -1,6 +1,7 @@
 import type { Item } from '@/lib/api/types';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
+import { useCSSVariable } from 'uniwind';
 import { fmtDong } from '@/lib/format';
 
 const QUICK_INCREMENTS = [10000, 50000, 100000];
@@ -14,6 +15,7 @@ type Props = {
 
 export function BidBar({ item, onBid, error, busy = false }: Props) {
   const [custom, setCustom] = useState('');
+  const faint = useCSSVariable('--color-chotdon-faint') as string;
 
   if (item.status !== 'active')
     return null;
@@ -32,11 +34,11 @@ export function BidBar({ item, onBid, error, busy = false }: Props) {
         {QUICK_INCREMENTS.map(inc => (
           <Pressable
             key={inc}
-            className="flex-1 items-center rounded-xl bg-[#1f6f43] py-3"
+            className="flex-1 items-center rounded-xl bg-chotdon-bid py-3"
             disabled={busy}
             onPress={() => onBid(item.currentPrice + inc)}
           >
-            <Text className="text-sm font-extrabold text-[#eafff2]">
+            <Text className="text-sm font-extrabold text-chotdon-bid-ink">
               +
               {fmtDong(inc)}
             </Text>
@@ -46,24 +48,24 @@ export function BidBar({ item, onBid, error, busy = false }: Props) {
 
       <View className="mt-2 flex-row gap-2">
         <TextInput
-          className="flex-1 rounded-xl border border-[#2c3a48] bg-[#0c1116] px-4 py-3 text-[#f2f4f6]"
+          className="flex-1 rounded-xl border border-chotdon-border bg-chotdon-sunken px-4 py-3 text-chotdon-text"
           placeholder="Nhập giá của bạn"
-          placeholderTextColor="#5b6b7b"
+          placeholderTextColor={faint}
           keyboardType="number-pad"
           value={custom}
           onChangeText={setCustom}
           onSubmitEditing={submitCustom}
         />
         <Pressable
-          className="items-center justify-center rounded-xl bg-[#f4b23e] px-5"
+          className="items-center justify-center rounded-xl bg-chotdon-accent px-5"
           disabled={busy}
           onPress={submitCustom}
         >
-          <Text className="font-extrabold text-[#1a1408]">Trả giá</Text>
+          <Text className="font-extrabold text-chotdon-accent-ink">Trả giá</Text>
         </Pressable>
       </View>
 
-      {error ? <Text className="mt-2 text-sm text-[#ff7d6b]">{error}</Text> : null}
+      {error ? <Text className="mt-2 text-sm text-chotdon-danger">{error}</Text> : null}
     </View>
   );
 }

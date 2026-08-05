@@ -3,7 +3,33 @@
 @import 'uniwind';
 
 /* Define your theme in CSS (replaces tailwind.config.js) */
+
+/* ChotDon tokens that are also read from JS — the spinner tint and the inputs'
+   placeholderTextColor — resolved with Uniwind's useCSSVariable. `@theme static`
+   guarantees the custom property is emitted so the hook can always resolve it,
+   independently of whether a className happens to reference it. */
+@theme static {
+  --color-chotdon-accent: #f4b23e;
+  --color-chotdon-faint: #5b6b7b;
+}
+
 @theme {
+  /* ChotDon palette — the single source of colour for this app's screens,
+     mirroring the dark theme of the ChotDon web app. */
+  --color-chotdon-bg: #101418; /* screen background */
+  --color-chotdon-surface: #182029; /* cards, list rows */
+  --color-chotdon-sunken: #0c1116; /* inputs, inner panels */
+  --color-chotdon-border: #2c3a48;
+  --color-chotdon-text: #f2f4f6;
+  --color-chotdon-muted: #9aa7b4;
+  --color-chotdon-accent-ink: #1a1408; /* text on the accent fill */
+  --color-chotdon-danger: #ff7d6b;
+  --color-chotdon-success: #6fd08c;
+  --color-chotdon-bid: #1f6f43; /* quick-increment bid buttons */
+  --color-chotdon-bid-ink: #eafff2;
+  --color-chotdon-offline: #3a1f1c; /* stale-data banner */
+  --color-chotdon-offline-ink: #ffb3a6;
+
   /* Font families */
   --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 

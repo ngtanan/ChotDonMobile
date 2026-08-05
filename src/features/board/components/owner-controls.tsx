@@ -16,20 +16,20 @@ export function OwnerControls({ code, itemId, deviceKey, onDone }: Props) {
   return (
     <View className="mt-3 flex-row gap-2">
       <Pressable
-        className="flex-1 items-center rounded-xl border border-[#2c3a48] py-3"
+        className="flex-1 items-center rounded-xl border border-chotdon-border py-3"
         onPress={() =>
           confirmDestructive('Chốt phiên ngay?', () =>
             stopItem.mutate({ code, itemId, ownerToken: deviceKey }, { onSuccess: onDone }))}
       >
-        <Text className="font-bold text-[#9aa7b4]">⏹ Chốt ngay</Text>
+        <Text className="font-bold text-chotdon-muted">⏹ Chốt ngay</Text>
       </Pressable>
       <Pressable
-        className="flex-1 items-center rounded-xl border border-[#2c3a48] py-3"
+        className="flex-1 items-center rounded-xl border border-chotdon-border py-3"
         onPress={() =>
           confirmDestructive('Huỷ phiên này?', () =>
             cancelItem.mutate({ code, itemId, ownerToken: deviceKey }, { onSuccess: onDone }))}
       >
-        <Text className="font-bold text-[#ff7d6b]">✖ Huỷ</Text>
+        <Text className="font-bold text-chotdon-danger">✖ Huỷ</Text>
       </Pressable>
     </View>
   );

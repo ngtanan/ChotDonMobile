@@ -49,14 +49,14 @@ export function ParallelBoard({ state, code }: Props) {
 
   return (
     <FlatList
-      className="flex-1 bg-[#101418]"
+      className="flex-1 bg-chotdon-bg"
       contentContainerClassName="p-5 pb-16"
       data={state.items}
       keyExtractor={item => String(item.id)}
       ListEmptyComponent={(
         <View className="items-center pt-20">
           <Text className="text-5xl">🛋️</Text>
-          <Text className="mt-3 text-lg font-extrabold text-[#f2f4f6]">Chưa có sản phẩm nào</Text>
+          <Text className="mt-3 text-lg font-extrabold text-chotdon-text">Chưa có sản phẩm nào</Text>
         </View>
       )}
       renderItem={({ item }) => (

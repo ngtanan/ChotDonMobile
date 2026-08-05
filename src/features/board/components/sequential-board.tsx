@@ -62,10 +62,10 @@ export function SequentialBoard({ state, code }: Props) {
 
   if (!current) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#101418] px-8">
+      <View className="flex-1 items-center justify-center bg-chotdon-bg px-8">
         <Text className="text-5xl">🛋️</Text>
-        <Text className="mt-3 text-lg font-extrabold text-[#f2f4f6]">Chưa có phiên đấu giá nào</Text>
-        <Text className="mt-1 text-center text-sm text-[#9aa7b4]">
+        <Text className="mt-3 text-lg font-extrabold text-chotdon-text">Chưa có phiên đấu giá nào</Text>
+        <Text className="mt-1 text-center text-sm text-chotdon-muted">
           Đăng sản phẩm để bắt đầu phiên đầu tiên.
         </Text>
       </View>
@@ -73,7 +73,7 @@ export function SequentialBoard({ state, code }: Props) {
   }
 
   return (
-    <ScrollView className="flex-1 bg-[#101418]" contentContainerClassName="p-5 pb-16">
+    <ScrollView className="flex-1 bg-chotdon-bg" contentContainerClassName="p-5 pb-16">
       <ItemCard item={current} />
 
       <BidBar item={current} onBid={onBid} error={bidError} busy={placeBid.isPending} />

@@ -21,7 +21,7 @@ export function Screen({ children, className }: Props) {
 
   return (
     <View
-      className="flex-1 bg-[#101418]"
+      className="flex-1 bg-chotdon-bg"
       style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
     >
       <View className={['flex-1', className].filter(Boolean).join(' ')}>{children}</View>
