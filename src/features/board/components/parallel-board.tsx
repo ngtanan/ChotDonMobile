@@ -1,15 +1,15 @@
-import type { Snapshot } from '@/features/board/detect-events';
+import type { Snapshot } from '../detect-events';
 import type { ParallelState } from '@/lib/api/types';
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
-import { groupStateKey, usePlaceBid } from '@/features/board/api';
-import { BidBar } from '@/features/board/components/bid-bar';
-import { ItemCard } from '@/features/board/components/item-card';
-import { detectEvents } from '@/features/board/detect-events';
 import { translate } from '@/lib/i18n';
 import { getDisplayName } from '@/lib/identity';
+import { groupStateKey, usePlaceBid } from '../api';
+import { detectEvents } from '../detect-events';
+import { BidBar } from './bid-bar';
+import { ItemCard } from './item-card';
 
 type Props = {
   state: ParallelState;

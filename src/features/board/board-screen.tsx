@@ -2,11 +2,11 @@ import { Link, router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 import { Screen } from '@/components/ui/screen';
-import { useGroupState } from '@/features/board/api';
-import { ParallelBoard } from '@/features/board/components/parallel-board';
-import { SequentialBoard } from '@/features/board/components/sequential-board';
 import { removeGroup } from '@/features/groups/store';
 import { translate } from '@/lib/i18n';
+import { useGroupState } from './api';
+import { ParallelBoard } from './components/parallel-board';
+import { SequentialBoard } from './components/sequential-board';
 
 export function BoardScreen() {
   const { code } = useLocalSearchParams<{ code: string }>();

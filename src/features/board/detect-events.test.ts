@@ -1,5 +1,5 @@
 import type { GroupState, Item } from '@/lib/api/types';
-import { detectEvents } from '@/features/board/detect-events';
+import { detectEvents } from './detect-events';
 
 function makeItem(overrides: Partial<Item> = {}): Item {
   return {

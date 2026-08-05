@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { Text } from 'react-native';
-import { GroupsListScreen } from '@/features/groups/groups-list-screen';
+import { GroupsListScreen } from './groups-list-screen';
 
 describe('groupsListScreen', () => {
   it('navigates to /join when the join button is pressed', () => {

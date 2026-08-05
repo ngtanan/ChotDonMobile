@@ -1,8 +1,8 @@
 import type { Item } from '@/lib/api/types';
 import { Image, Text, View } from 'react-native';
-import { Countdown } from '@/features/board/components/countdown';
 import { fmtDong } from '@/lib/format';
 import { translate } from '@/lib/i18n';
+import { Countdown } from './countdown';
 
 type Props = {
   item: Item;

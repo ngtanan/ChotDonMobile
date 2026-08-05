@@ -1,18 +1,18 @@
-import type { Snapshot } from '@/features/board/detect-events';
+import type { Snapshot } from '../detect-events';
 import type { SequentialState } from '@/lib/api/types';
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { groupStateKey, usePlaceBid } from '@/features/board/api';
-import { BidBar } from '@/features/board/components/bid-bar';
-import { BidHistory } from '@/features/board/components/bid-history';
-import { ItemCard } from '@/features/board/components/item-card';
-import { OwnerControls } from '@/features/board/components/owner-controls';
-import { QueueList } from '@/features/board/components/queue-list';
-import { detectEvents } from '@/features/board/detect-events';
 import { translate } from '@/lib/i18n';
 import { getDeviceKey, getDisplayName } from '@/lib/identity';
+import { groupStateKey, usePlaceBid } from '../api';
+import { detectEvents } from '../detect-events';
+import { BidBar } from './bid-bar';
+import { BidHistory } from './bid-history';
+import { ItemCard } from './item-card';
+import { OwnerControls } from './owner-controls';
+import { QueueList } from './queue-list';
 
 type Props = {
   state: SequentialState;

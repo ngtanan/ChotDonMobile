@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
-import { useCancelItem, useStopItem } from '@/features/board/api';
-import { confirmDestructive } from '@/features/board/components/confirm-destructive';
 import { translate } from '@/lib/i18n';
+import { useCancelItem, useStopItem } from '../api';
+import { confirmDestructive } from './confirm-destructive';
 
 type Props = {
   code: string;

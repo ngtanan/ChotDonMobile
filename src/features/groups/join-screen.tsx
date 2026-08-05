@@ -3,10 +3,10 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/ui/screen';
-import { fetchGroup } from '@/features/groups/api';
-import { JoinCodeForm } from '@/features/groups/components/join-code-form';
-import { addGroup } from '@/features/groups/store';
 import { translate } from '@/lib/i18n';
+import { fetchGroup } from './api';
+import { JoinCodeForm } from './components/join-code-form';
+import { addGroup } from './store';
 
 // A scanned QR is a full URL like https://…/turso/sequential/K3F9QX, so the
 // last path segment is the code.

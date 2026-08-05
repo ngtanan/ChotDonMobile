@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react-native';
-import { Countdown } from '@/features/board/components/countdown';
+import { Countdown } from './countdown';
 
 describe('countdown', () => {
   beforeEach(() => {

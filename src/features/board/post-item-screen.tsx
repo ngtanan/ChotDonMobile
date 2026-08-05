@@ -1,13 +1,13 @@
-import type { PostItemFormValues } from '@/features/board/components/post-item-form';
+import type { PostItemFormValues } from './components/post-item-form';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { Screen } from '@/components/ui/screen';
-import { groupStateKey, useAddItem } from '@/features/board/api';
-import { PostItemForm } from '@/features/board/components/post-item-form';
 import { translate } from '@/lib/i18n';
 import { getDeviceKey, getDisplayName } from '@/lib/identity';
+import { groupStateKey, useAddItem } from './api';
+import { PostItemForm } from './components/post-item-form';
 
 export function PostItemScreen() {
   const { code } = useLocalSearchParams<{ code: string }>();

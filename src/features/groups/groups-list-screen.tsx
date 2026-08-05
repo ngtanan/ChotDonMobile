@@ -2,8 +2,8 @@ import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Screen } from '@/components/ui/screen';
-import { useJoinedGroups } from '@/features/groups/store';
 import { translate } from '@/lib/i18n';
+import { useJoinedGroups } from './store';
 
 export function GroupsListScreen() {
   const { groups, refresh, remove } = useJoinedGroups();
