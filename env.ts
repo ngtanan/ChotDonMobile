@@ -24,15 +24,15 @@ const EXPO_PUBLIC_APP_ENV = (process.env.EXPO_PUBLIC_APP_ENV
   ?? 'development') as z.infer<typeof envSchema>['EXPO_PUBLIC_APP_ENV'];
 
 const BUNDLE_IDS = {
-  development: 'com.chotdonmobile.development',
-  preview: 'com.chotdonmobile.preview',
-  production: 'com.chotdonmobile',
+  development: 'com.gravityglobal.chotdonmobile.development',
+  preview: 'com.gravityglobal.chotdonmobile.preview',
+  production: 'com.gravityglobal.chotdonmobile',
 } as const;
 
 const PACKAGES = {
-  development: 'com.chotdonmobile.development',
-  preview: 'com.chotdonmobile.preview',
-  production: 'com.chotdonmobile',
+  development: 'com.gravityglobal.chotdonmobile.development',
+  preview: 'com.gravityglobal.chotdonmobile.preview',
+  production: 'com.gravityglobal.chotdonmobile',
 } as const;
 
 const SCHEMES = {
