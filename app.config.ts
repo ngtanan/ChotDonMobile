@@ -113,6 +113,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-localization',
     'expo-router',
+    [
+      'expo-camera',
+      {
+        cameraPermission: 'Cho phép quét mã QR để tham gia nhóm.',
+      },
+    ],
     ['app-icon-badge', appIconBadgeConfig],
     ['react-native-edge-to-edge'],
   ],
