@@ -4,31 +4,42 @@
 
 /* Define your theme in CSS (replaces tailwind.config.js) */
 
-/* ChotDon tokens that are also read from JS — the spinner tint and the inputs'
-   placeholderTextColor — resolved with Uniwind's useCSSVariable. `@theme static`
-   guarantees the custom property is emitted so the hook can always resolve it,
-   independently of whether a className happens to reference it. */
-@theme static {
-  --color-chotdon-accent: #f4b23e;
-  --color-chotdon-faint: #5b6b7b;
-}
-
 @theme {
-  /* ChotDon palette — the single source of colour for this app's screens,
-     mirroring the dark theme of the ChotDon web app. */
-  --color-chotdon-bg: #101418; /* screen background */
-  --color-chotdon-surface: #182029; /* cards, list rows */
-  --color-chotdon-sunken: #0c1116; /* inputs, inner panels */
-  --color-chotdon-border: #2c3a48;
-  --color-chotdon-text: #f2f4f6;
-  --color-chotdon-muted: #9aa7b4;
+  /* ChotDon palette — the single source of colour for this app's screens. These
+     are the LIGHT values; the dark ones override them in the `:where(.dark)`
+     rule below, so every bg-chotdon-* / text-chotdon-* class and every
+     useCSSVariable read follows the selected theme with no call-site changes.
+
+     Two things that look right and silently do NOT work here, both verified by
+     grepping the compiled bundle:
+       1. Redeclaring the tokens in `@media (prefers-color-scheme: dark) { @theme }`
+          — Uniwind's media handling conditions rules, not variable declarations,
+          so the dark block just overwrites the light values at build time and the
+          light theme never appears.
+       2. `light-dark(light, dark)` as a custom-property value — that CSS function
+          is only honoured for real colour properties, and using it here drops the
+          token entirely (neither value reaches the bundle).
+     A theme scope in Uniwind is a registered theme class inside `:where()`
+     (see node_modules/uniwind/src/metro/processor/processor.ts).
+
+     Light values are picked for contrast rather than by inverting the dark ones:
+     accent, success and danger are all darker here because their dark-theme
+     counterparts are pale and would fail against white. */
+  --color-chotdon-bg: #f7f8fa; /* screen background */
+  --color-chotdon-surface: #ffffff; /* cards, list rows */
+  --color-chotdon-sunken: #eef1f5; /* inputs, inner panels */
+  --color-chotdon-border: #d6dce4;
+  --color-chotdon-text: #101418;
+  --color-chotdon-muted: #5b6b7b;
+  --color-chotdon-faint: #7a8794; /* placeholders; also read from JS */
+  --color-chotdon-accent: #d99413; /* CTA amber; also read from JS */
   --color-chotdon-accent-ink: #1a1408; /* text on the accent fill */
-  --color-chotdon-danger: #ff7d6b;
-  --color-chotdon-success: #6fd08c;
-  --color-chotdon-bid: #1f6f43; /* quick-increment bid buttons */
-  --color-chotdon-bid-ink: #eafff2;
-  --color-chotdon-offline: #3a1f1c; /* stale-data banner */
-  --color-chotdon-offline-ink: #ffb3a6;
+  --color-chotdon-danger: #c0392b;
+  --color-chotdon-success: #157a41;
+  --color-chotdon-bid: #157a41; /* quick-increment bid buttons */
+  --color-chotdon-bid-ink: #ffffff;
+  --color-chotdon-offline: #fdecea; /* stale-data banner */
+  --color-chotdon-offline-ink: #a03024;
 
   /* Font families */
   --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -127,6 +138,28 @@
 
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
+}
+
+/* Dark-theme overrides for the ChotDon palette. A theme scope in Uniwind is a
+   registered theme class inside :where() (see uniwind processor.ts), and the root
+   layout puts `dark` on the tree when the selected theme resolves to dark — so
+   these win over the light defaults above without touching any call site. */
+:where(.dark) {
+  --color-chotdon-bg: #101418;
+  --color-chotdon-surface: #182029;
+  --color-chotdon-sunken: #0c1116;
+  --color-chotdon-border: #2c3a48;
+  --color-chotdon-text: #f2f4f6;
+  --color-chotdon-muted: #9aa7b4;
+  --color-chotdon-faint: #5b6b7b;
+  --color-chotdon-accent: #f4b23e;
+  --color-chotdon-accent-ink: #1a1408;
+  --color-chotdon-danger: #ff7d6b;
+  --color-chotdon-success: #6fd08c;
+  --color-chotdon-bid: #1f6f43;
+  --color-chotdon-bid-ink: #eafff2;
+  --color-chotdon-offline: #3a1f1c;
+  --color-chotdon-offline-ink: #ffb3a6;
 }
 
 /* Dark mode colors */

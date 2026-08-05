@@ -26,12 +26,9 @@ export const translate = memoize(
 
 export function changeLanguage(lang: Language) {
   i18n.changeLanguage(lang);
-  if (lang === 'ar') {
-    I18nManager.forceRTL(true);
-  }
-  else {
-    I18nManager.forceRTL(false);
-  }
+  // Ask i18next for the direction rather than hardcoding a locale: none of the
+  // languages we ship are RTL today, and this stays correct if one is added.
+  I18nManager.forceRTL(i18n.dir(lang) === 'rtl');
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     if (__DEV__)
       NativeModules.DevSettings.reload();

@@ -68,7 +68,6 @@
   "settings": {
     "about": "Giới thiệu",
     "app_name": "Tên ứng dụng",
-    "arabic": "Tiếng Ả Rập",
     "english": "Tiếng Anh",
     "generale": "Chung",
     "github": "Github",
@@ -90,6 +89,7 @@
     },
     "title": "Cài đặt",
     "version": "Phiên bản",
+    "vietnamese": "Tiếng Việt",
     "website": "Website"
   },
   "welcome": "Chào mừng bạn đến với Đấu Giá Sản Phẩm Cũ"

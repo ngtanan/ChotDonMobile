@@ -1,19 +1,32 @@
 import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
+import { useCSSVariable } from 'uniwind';
+import { Settings } from '@/components/ui/icons';
 import { Screen } from '@/components/ui/screen';
 import { translate } from '@/lib/i18n';
 import { useJoinedGroups } from './store';
 
 export function GroupsListScreen() {
   const { groups, refresh, remove } = useJoinedGroups();
+  const muted = useCSSVariable('--color-chotdon-muted') as string;
 
   // Re-read after returning from the join screen.
   useFocusEffect(useCallback(() => refresh(), [refresh]));
 
   return (
     <Screen className="px-5 pt-6">
-      <Text className="text-2xl font-extrabold text-chotdon-text">{translate('groups.title')}</Text>
+      <View className="flex-row items-center justify-between">
+        <Text className="text-2xl font-extrabold text-chotdon-text">{translate('groups.title')}</Text>
+        <Link href="/settings" asChild>
+          <Pressable
+            className="rounded-xl border border-chotdon-border p-2"
+            accessibilityLabel={translate('settings.title')}
+          >
+            <Settings color={muted} />
+          </Pressable>
+        </Link>
+      </View>
 
       <FlatList
         data={groups}
